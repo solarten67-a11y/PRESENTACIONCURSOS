@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador del Diplomado: Marketing Digital 360</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        .module-btn.active { background-color: #4f46e5; color: white; border-color: #4f46e5; box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.4); transform: translateY(-2px); }
+        .module-btn { transition: all 0.3s ease; }
+        .topic-item { transition: background-color 0.2s; }
+        .topic-item:hover { background-color: #f3f4f6; }
+        @keyframes pulse-gold {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(245, 158, 11, 0); }
+        }
+        .btn-cohete { animation: pulse-gold 2s infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Chosen Palette: Slate Neutrals with Indigo (Primary) and Gold/Amber (Cohete Digital Premium) -->
+    <!-- Application Structure Plan: Dashboard interactive journey incorporating Mission/Vision, curriculum explorer, skills radar, and a high-conversion call to action for the "Fórmula Cohete Digital" membership. -->
+    <!-- Visualization & Content Choices: 
+         - Mission/Vision -> Goal: Establish Purpose -> Card Layout -> High visibility at start.
+         - Modules -> Goal: Interactive Exploration -> Tabbed System -> Dynamic module loading via JS.
+         - Membership CTA -> Goal: Conversion -> Hero Section -> Visual impact with pulsing button.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4 md:py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">🚀 Marketing Digital 360</h1>
+                <p class="text-sm text-slate-500 font-medium mt-1">Certificación Google™ y MDALatam™ | Universidad EAN</p>
+            </div>
+            <div class="flex gap-3">
+                <span class="px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full border border-indigo-100 font-mono">MD360-V2.5</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- SECCIÓN MISIÓN Y VISIÓN -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-300 transition-colors">
+                <div class="text-3xl mb-4">🎯</div>
+                <h2 class="text-xl font-bold text-slate-900 mb-3">Nuestra Misión</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Transformar a profesionales y emprendedores en estrategas digitales integrales, capaces de dominar el ecosistema 360° mediante el uso ético y avanzado de la Inteligencia Artificial y la automatización, impulsando resultados medibles y escalables en cualquier sector económico.
+                </p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-300 transition-colors">
+                <div class="text-3xl mb-4">🔭</div>
+                <h2 class="text-xl font-bold text-slate-900 mb-3">Nuestra Visión</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Ser el programa referente en Latinoamérica en la convergencia entre Marketing, Tecnología e IA, liderando la formación de una nueva generación de expertos que no solo usan herramientas, sino que diseñan el futuro de la comunicación digital con propósito y eficiencia.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN ECOSISTEMA -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold mb-6 text-center text-slate-800 uppercase tracking-widest text-sm">El Flujo del Aprendizaje</h2>
+            <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch">
+                <div class="flex-1 bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
+                    <div class="text-2xl mb-2">1️⃣</div>
+                    <h3 class="font-bold text-slate-800 text-sm">Branding</h3>
+                    <p class="text-[10px] text-slate-500 uppercase">Mensaje</p>
+                </div>
+                <div class="flex-1 bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
+                    <div class="text-2xl mb-2">2️⃣</div>
+                    <h3 class="font-bold text-slate-800 text-sm">IA & Diseño</h3>
+                    <p class="text-[10px] text-slate-500 uppercase">Producción</p>
+                </div>
+                <div class="flex-1 bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
+                    <div class="text-2xl mb-2">3️⃣</div>
+                    <h3 class="font-bold text-slate-800 text-sm">SEO & Web</h3>
+                    <p class="text-[10px] text-slate-500 uppercase">Infraestructura</p>
+                </div>
+                <div class="flex-1 bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
+                    <div class="text-2xl mb-2">4️⃣</div>
+                    <h3 class="font-bold text-slate-800 text-sm">Automation</h3>
+                    <p class="text-[10px] text-slate-500 uppercase">Gestión</p>
+                </div>
+                <div class="flex-1 bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
+                    <div class="text-2xl mb-2">5️⃣</div>
+                    <h3 class="font-bold text-slate-800 text-sm">Performance</h3>
+                    <p class="text-[10px] text-slate-500 uppercase">Escalamiento</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPLORADOR DEL PENSUM -->
+        <section class="mb-12 bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+            <div class="p-6 md:p-8 bg-slate-900 text-white">
+                <h2 class="text-2xl font-bold">Explorador de Contenidos</h2>
+                <p class="text-slate-400 mt-1">Haz clic en los módulos para desglosar la ruta de formación.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row">
+                <nav class="lg:w-1/3 bg-slate-50 border-r border-slate-200 p-4 lg:p-6 overflow-x-auto lg:overflow-visible hide-scroll">
+                    <div class="flex lg:flex-col gap-3 min-w-max lg:min-w-0" id="module-navigation"></div>
+                </nav>
+
+                <div class="lg:w-2/3 p-6 md:p-10 bg-white" id="module-display"></div>
+            </div>
+        </section>
+
+        <!-- RADAR DE COMPETENCIAS -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-200 mb-12">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">Competencias de Egreso</h2>
+                <p class="text-slate-600 leading-relaxed mb-6 text-lg">
+                    Este diplomado garantiza un perfil híbrido: <strong>Creativo + Técnico + Estratégico</strong>. Al finalizar, habrás equilibrado las 5 áreas críticas que demanda el mercado actual.
+                </p>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+                        <span class="w-3 h-3 bg-indigo-600 rounded-full"></span>
+                        <span class="text-sm font-semibold text-slate-700">Dominio de IA Generativa aplicada a Negocios</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+                        <span class="w-3 h-3 bg-indigo-400 rounded-full"></span>
+                        <span class="text-sm font-semibold text-slate-700">Arquitectura de Ecosistemas de Ventas Automáticos</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="chart-container">
+                    <canvas id="skillsRadarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA MEMBRESÍA FÓRMULA COHETE DIGITAL -->
+        <section class="relative bg-slate-900 rounded-3xl overflow-hidden p-8 md:p-16 text-center shadow-2xl">
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-indigo-500 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-amber-500 rounded-full filter blur-3xl translate-x-1/3 translate-y-1/3"></div>
+            </div>
+            
+            <div class="relative z-10 max-w-3xl mx-auto">
+                <h2 class="text-amber-400 font-bold uppercase tracking-widest text-sm mb-4">¿Quieres escalar más rápido?</h2>
+                <h3 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">Únete a la membresía de <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Fórmula Cohete Digital</span></h3>
+                <p class="text-slate-300 text-lg md:text-xl mb-10 leading-relaxed">
+                    Si ya dominas los fundamentos y buscas mentoría avanzada, plantillas de automatización listas para usar y acceso a las últimas herramientas de IA antes que nadie, este es tu siguiente paso.
+                </p>
+                <button onclick="window.location.href='#'" class="btn-cohete bg-gradient-to-r from-amber-500 to-orange-600 text-white font-black text-xl px-10 py-5 rounded-full shadow-lg hover:shadow-amber-500/50 transition-all transform hover:scale-105 active:scale-95 flex items-center gap-3 mx-auto">
+                    <span>🚀 UNIRME A LA FÓRMULA AHORA</span>
+                </button>
+                <p class="mt-6 text-slate-500 text-sm">Cupos limitados por cohorte para asegurar atención personalizada.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white text-slate-500 py-12 text-center text-sm mt-12 border-t border-slate-200">
+        <p class="font-bold text-slate-800 mb-2">Diplomado Marketing Digital 360 & Content Strategy</p>
+        <p>© 2024 Escuela Internacional Kuirano | Universidad EAN</p>
+    </footer>
+
+    <script>
+        const courseData = [
+            {
+                id: 1,
+                icon: "🏛️",
+                title: "Identidad y Fábrica de Contenidos con IA",
+                description: "La base de toda estrategia. Define el mensaje central de la marca y utiliza IA para escalar la producción de manera automatizada.",
+                classes: [
+                    { name: "Clase 1: Branding Estratégico", topics: ["ADN de Marca y Propósito", "Psicología del Consumidor", "Ecosistema 360 Coherente"] },
+                    { name: "Clase 2: IA & Diseño Batch", topics: ["Canva Magic Studio Avanzado", "Producción de contenido en masa", "SEO para Social Media con IA"] }
+                ]
+            },
+            {
+                id: 2,
+                icon: "🏗️",
+                title: "Infraestructura y SEO Orgánico",
+                description: "Construye tus propios activos digitales y atrae tráfico sin depender exclusivamente de la pauta pagada.",
+                classes: [
+                    { name: "Clase 3: Web No-Code & UX", topics: ["HubSpot/Odoo CMS", "Landing Pages de Alta Conversión", "Chatbots de captura inicial"] },
+                    { name: "Clase 4: SEO 360", topics: ["Optimización Técnica", "SEO Multiplataforma (YT/TT/Pin)", "Google Search Console"] }
+                ]
+            },
+            {
+                id: 3,
+                icon: "🚦",
+                title: "Automatización y CRM",
+                description: "Sistemas 24/7 para medir, nutrir y cerrar ventas de manera sistemática.",
+                classes: [
+                    { name: "Clase 5: Analítica & KPIs", topics: ["Configuración GA4", "Dashboards en Tiempo Real", "Auditoría de Conversión"] },
+                    { name: "Clase 6: Automation Business Pro", topics: ["WhatsApp Business con IA", "CRM Flows & Triggers", "Email Marketing Nurturing"] }
+                ]
+            },
+            {
+                id: 4,
+                icon: "📣",
+                title: "Amplificación con Meta Ads",
+                description: "Acelera el tráfico y re-impacta a prospectos calificados mediante pauta inteligente.",
+                classes: [
+                    { name: "Clase 7: Meta Ads Performance", topics: ["Públicos Advantage+", "Estrategia de Retargeting Dinámico", "API de Conversiones"] },
+                    { name: "Clase 8: Social Video Strategy", topics: ["Estrategia de Reels de Impacto", "Automatización de Comentarios/DMs", "Certificación Instagram Pro"] }
+                ]
+            },
+            {
+                id: 5,
+                icon: "📈",
+                title: "Google Ads & Escalamiento",
+                description: "Captura demanda activa y consolida el proyecto final transaccional.",
+                classes: [
+                    { name: "Clase 9: Google SEM & Display", topics: ["Búsqueda por Intención", "Red de Display con IA", "Optimización de ROI"] },
+                    { name: "Clase 10: Taller Ecommerce 360", topics: ["Integración de Pasarelas", "Digital Day (Agencia)", "Defensa de Proyecto Final"] }
+                ]
+            }
+        ];
+
+        let currentModuleId = 1;
+
+        function initApp() {
+            renderNavigation();
+            renderModule(currentModuleId);
+            initRadarChart();
+        }
+
+        function renderNavigation() {
+            const navContainer = document.getElementById('module-navigation');
+            navContainer.innerHTML = '';
+            courseData.forEach((mod, index) => {
+                const btn = document.createElement('button');
+                btn.className = `module-btn w-full text-left px-4 py-4 rounded-xl border font-medium flex items-center gap-3 ${mod.id === currentModuleId ? 'active' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-200'}`;
+                btn.innerHTML = `<span class="text-2xl">${mod.icon}</span><span class="flex-1"><span class="block text-[10px] font-black uppercase opacity-60 mb-1">Módulo ${index + 1}</span><span class="block text-sm leading-tight font-bold">${mod.title}</span></span>`;
+                btn.onclick = () => { currentModuleId = mod.id; updateNavigationUI(); renderModule(mod.id); };
+                navContainer.appendChild(btn);
+            });
+        }
+
+        function updateNavigationUI() {
+            const buttons = document.querySelectorAll('.module-btn');
+            buttons.forEach((btn, index) => {
+                btn.className = (courseData[index].id === currentModuleId) 
+                    ? 'module-btn w-full text-left px-4 py-4 rounded-xl border font-medium flex items-center gap-3 active' 
+                    : 'module-btn w-full text-left px-4 py-4 rounded-xl border font-medium flex items-center gap-3 bg-white border-slate-200 text-slate-600 hover:border-indigo-200';
+            });
+        }
+
+        function renderModule(id) {
+            const displayContainer = document.getElementById('module-display');
+            const mod = courseData.find(m => m.id === id);
+            if (!mod) return;
+
+            let classesHtml = mod.classes.map(cls => `
+                <div class="mb-4 bg-white border border-slate-100 shadow-sm rounded-xl overflow-hidden">
+                    <div class="bg-indigo-50 px-5 py-3 border-b border-indigo-100 flex justify-between items-center">
+                        <h4 class="font-bold text-indigo-900">${cls.name}</h4>
+                        <span class="text-[10px] bg-white px-2 py-1 rounded border border-indigo-200 text-indigo-600 font-bold">TEORÍA + PRÁCTICA</span>
+                    </div>
+                    <ul class="p-3 grid grid-cols-1 md:grid-cols-2 gap-2">
+                        ${cls.topics.map(topic => `<li class="px-3 py-2 text-slate-700 text-sm topic-item flex items-center gap-2 rounded-lg">
+                            <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full"></span> ${topic}
+                        </li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            displayContainer.innerHTML = `
+                <div class="animate-[fadeIn_0.3s_ease-out]">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">${mod.title}</h3>
+                    <p class="text-slate-500 mb-8">${mod.description}</p>
+                    <div class="space-y-4">${classesHtml}</div>
+                </div>
+            `;
+        }
+
+        function initRadarChart() {
+            const ctx = document.getElementById('skillsRadarChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Branding', 'IA Creativa', 'SEO/Web', 'Automation', 'Ads/Data'],
+                    datasets: [{
+                        data: [100, 100, 100, 100, 100],
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        borderColor: '#4f46e5',
+                        pointBackgroundColor: '#4f46e5',
+                        borderWidth: 3,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            ticks: { display: false },
+                            grid: { color: 'rgba(0,0,0,0.05)' },
+                            pointLabels: { font: { size: 12, weight: '700' }, color: '#64748b' }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        document.head.insertAdjacentHTML('beforeend', '<style>@keyframes fadeIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }</style>');
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
